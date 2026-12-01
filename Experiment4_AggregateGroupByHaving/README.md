@@ -38,274 +38,205 @@ HAVING condition;
 
 **Question 1**
 --
-How many medical records are there for each patient?
+-- <img width="1185" height="581" alt="image" src="https://github.com/user-attachments/assets/a1603a32-5d3a-4fa4-8867-ebb27a7c3391" />
 
-Sample table:MedicalRecords Table
-For example:
 
-Result
-PatientID   TotalRecords
-----------  ------------
-4           4
-5           1
-6           1
-7           1
-8           1
-10          2
 
 ```sql
-select patientID, count(*) as TotalRecords
-from MedicalRecords
-group by patientID;
+--
+select DoctorID,COUNT(AppointmentID) as TotalAppointments
+from Appointments
+group by DoctorID;
 ```
 
 **Output:**
 
-<img width="701" height="722" alt="image" src="https://github.com/user-attachments/assets/4db8d38a-38b5-4fa6-9b9b-dc08bd4bc740" />
+<img width="832" height="717" alt="image" src="https://github.com/user-attachments/assets/6f326820-0b68-493b-b049-729aa71ac338" />
+
 
 
 **Question 2**
 ---
-What is the total number of medications prescribed for each patient?
-Sample tablePrescriptions Table
-For example:
+-- <img width="1117" height="602" alt="image" src="https://github.com/user-attachments/assets/63d997c4-9700-46a8-8dc3-a2582a630905" />
 
-Result
-PatientID   TotalMedications
-----------  ----------------
-1           1
-2           1
-3           1
-4           1
-5           1
-6           1
-7           1
-8           1
-9           1
-10          1
 
 ```sql
-select PatientID, count(*) as TotalMedications
+--
+select Frequency,count(PrescriptionID) as TotalPrescriptions
 from Prescriptions
-group by PatientID;
+group by Frequency
+order by Frequency asc;
 ```
 
 **Output:**
 
-<img width="678" height="787" alt="image" src="https://github.com/user-attachments/assets/a483f9b7-856c-4d10-b27d-686217ecb093" />
+<img width="962" height="607" alt="image" src="https://github.com/user-attachments/assets/4c6e9679-26f6-497a-84bf-232121b2f028" />
+
 
 
 **Question 3**
 ---
-How many patients have expired insurance coverage for each insurance company?
-Sample table:Insurance Table
-For example:
-Result
-InsuranceCompany  TotalExpiredPatients
-----------------  --------------------
-ABC Insurance     1
-DEF Insurance     1
-GHI Insurance     1
-JKL Insurance     1
-MNO Insurance     1
-PQR Insurance     1
-STU Insurance     1
-VWX Insurance     1
-XYZ Insurance     1
-YZA Insurance     1
+-- <img width="1080" height="590" alt="image" src="https://github.com/user-attachments/assets/fd522135-e34e-4487-acbd-69557529ca3a" />
+
+
 
 ```sql
-select InsuranceCompany, count(*) as  TotalExpiredPatients
-from Insurance
-group by InsuranceCompany;
+--
+select strftime("%Y" , ValidityPeriod) as ValidityYear,count(PatientID) as TotalPatients
+from insurance 
+group by ValidityYear
+order by ValidityYear;
 ```
 
 **Output:**
 
-<img width="855" height="815" alt="image" src="https://github.com/user-attachments/assets/4329a132-0a7b-4a0a-a51e-fd07b63645f1" />
+<img width="1087" height="480" alt="image" src="https://github.com/user-attachments/assets/141b605f-d411-4107-b55c-c56c75a1d029" />
+
 
 
 **Question 4**
 ---
-Write a SQL query to Calculate the average email length (in characters) for people who lives in Mumbai city
-Table: customer
+-- <img width="987" height="501" alt="image" src="https://github.com/user-attachments/assets/ba853eb2-1edd-41f2-9c14-7f64c0583480" />
 
-name        type
-----------  ----------
-id          INTEGER
-name        TEXT   
-city        TEXT
-email       TEXT
-phone       INTEGER
 
 
 ```sql
-select avg(length(email)) as avg_email_length_below_30
-from customer
-where city = 'Mumbai';
-```
-
-**Output:**
-
-<img width="660" height="392" alt="Screenshot 2026-08-28 084512" src="https://github.com/user-attachments/assets/c3830e08-d84e-4646-8ca6-dd78f933b22b" />
-
-**Question 5**
----
-Write a SQL query to find the difference between the maximum and minimum price of fruits?
-
-Table: fruits
-name        type
-----------  ----------
-id          INTEGER
-name        TEXT
-unit        TEXT
-inventory   INTEGER
-price       REAL
- 
-
-```sql
-select max(price)-min(price) as price_diff
-from fruits;
-```
-
-**Output:**
-
-<img width="402" height="381" alt="image" src="https://github.com/user-attachments/assets/68bd12d4-6cea-4f51-a792-04896648c5b3" />
-
-
-**Question 6**
----
-Write a SQL query to Calculate the average income of the employees with names starting with 'A': 
-
-Table: employee
-name        type
-----------  ----------
-id          INTEGER
-name        TEXT
-age         INTEGER
-city        TEXT
-income      INTEGER
-For example:
-Result
-avg_income
-----------
-5000000.0
-
-
-```sql
-select avg(income) as avg_income
-from employee
-where name like 'A%';
-```
-
-**Output:**
-
-<img width="327" height="382" alt="image" src="https://github.com/user-attachments/assets/ac1f3fc7-91fa-4814-942f-9998fe4b6039" />
-
-
-**Question 7**
----
-Write a SQL query to find the youngest employee in the company?
-
-Table: employee
-
-name        type
-----------  ----------
-id          INTEGER
-name        TEXT
-age         INTEGER
-city        TEXT
-income      INTEGER
-
-```sql
-select name as Employee_Name, age as Age
-from employee
-order by age asc, name desc
+--
+select name,email,length(email) as min_email_length
+from customer 
+order by length(email) asc
 limit 1;
 ```
 
 **Output:**
 
-<img width="640" height="385" alt="image" src="https://github.com/user-attachments/assets/0f25f63b-5978-4831-b872-39d06023aabf" />
+<img width="1197" height="397" alt="image" src="https://github.com/user-attachments/assets/9e3fbc92-9ed4-4a20-9f82-f151ace8f3e4" />
+
+
+
+**Question 5**
+---
+-- <img width="987" height="502" alt="image" src="https://github.com/user-attachments/assets/da9f483b-8d95-4b87-aba8-91e0a0fe724b" />
+
+
+
+```sql
+--
+select count(*) as COUNT
+from customer where city='Noida';
+
+```
+
+**Output:**
+
+<img width="877" height="395" alt="image" src="https://github.com/user-attachments/assets/d5d8ced0-344a-445c-abc6-df91d4e6227c" />
+
+
+
+**Question 6**
+---
+-- <img width="1117" height="506" alt="image" src="https://github.com/user-attachments/assets/78c6af53-ff75-4962-b114-b95913f65cd6" />
+
+
+
+```sql
+--
+select count(*) as COUNT
+from(
+select age
+from employee
+group by age
+having count(age)>=1
+)
+as duplicate_ages;
+```
+
+**Output:**
+
+<img width="671" height="401" alt="image" src="https://github.com/user-attachments/assets/e160e24e-a33f-46e8-a4cb-c5ee9afd3724" />
+
+
+
+**Question 7**
+---
+-- <img width="1142" height="537" alt="image" src="https://github.com/user-attachments/assets/44d1fa95-f9df-48cd-a847-553890b25b74" />
+
+
+
+```sql
+--
+select count(*) as COUNT
+from customer 
+where city !='Noida';
+```
+
+**Output:**
+
+<img width="1186" height="420" alt="image" src="https://github.com/user-attachments/assets/dae46d8c-bfd0-45e5-9251-785cfa4c5ec2" />
+
 
 
 **Question 8**
 ---
-Write the SQL query that accomplishes the grouping of data by age, calculates the total income for each age group, and includes only those age groups where the total income sum is greater than 1,000,000.
-Sample table: employee
-For example:
+-- <img width="1257" height="522" alt="image" src="https://github.com/user-attachments/assets/97cfee10-4cbd-4c27-b916-f994629e391d" />
 
-Result
-age         SUM(income)
-----------  -----------
-35          10000000
-40          1350000
 
 
 ```sql
-select age, SUM(income)
-from employee
-group by age
-having SUM(income)>1000000;
+--
+select jdate,SUM(workhour)
+from employee1
+group by jdate
+having sum(workhour)>40;
+
 ```
 
 **Output:**
 
-<img width="612" height="486" alt="image" src="https://github.com/user-attachments/assets/7594a837-d3fa-442a-966d-306618f5141a" />
+<img width="887" height="482" alt="image" src="https://github.com/user-attachments/assets/38bf67f9-7dfe-45ff-bda2-46092b006585" />
+
 
 
 **Question 9**
 ---
-Write the SQL query that achieves the grouping of data by age, calculates the minimum income for each age group, and includes only those age groups where the minimum income is less than 1,000,000.
-Sample table: employee
-For example:
+-- <img width="1232" height="537" alt="image" src="https://github.com/user-attachments/assets/a45b39ef-b8f5-4271-bb44-8d2bc2c47a6b" />
 
-Result
-age         Income
-----------  ----------
-32          200000
-40          350000
-45          450000
 
 
 ```sql
-select age, MIN(Income) as Income
-from employee
-group by age
-having MIN(Income)<1000000; 
+--
+select category_id,sum(price * category_id) as Revenue
+from products
+group by category_id 
+having sum(price * category_id)>25;
 ```
 
 **Output:**
 
-<img width="602" height="505" alt="image" src="https://github.com/user-attachments/assets/c3152dc2-7589-4741-aea2-a43fbc5ad4cd" />
+<img width="732" height="522" alt="image" src="https://github.com/user-attachments/assets/e94c490a-3913-446a-9627-a97dff883071" />
+
 
 
 **Question 10**
 ---
-Write the SQL query that accomplishes the grouping of data by joining date (jdate), calculates the minimum work hours for each date, and excludes dates where the minimum work hour is not less than 10.
-Sample table: employee1
-For example:
+-- <img width="1187" height="462" alt="image" src="https://github.com/user-attachments/assets/70fb4e31-3846-4996-b6af-17b04622f3b7" />
 
-Result
-jdate       MIN(workhour)
-----------  -------------
-2002.0      9
-2004.0      9
-2006.0      9
+
 
 ```sql
-select jdate, MIN(workhour) 
-from employee1
-group by jdate
-having MIN(workhour) < 10;
+--
+select ((age/5) * 5) as age_group,MIN(salary)
+from customer1
+group by age_group
+having MIN(salary)<2000;
 ```
 
 **Output:**
-<img width="608" height="516" alt="image" src="https://github.com/user-attachments/assets/ccf6103f-eae1-43ee-88f1-29b08be6ec33" />
 
+<img width="1055" height="427" alt="image" src="https://github.com/user-attachments/assets/30f63a3a-f1a0-4be8-b085-655809521bd3" />
 
-## MODULE SEB
-<img width="1047" height="106" alt="image" src="https://github.com/user-attachments/assets/0c0f786e-70a9-4081-87ad-d1dcee347337" />
+<img width="1011" height="122" alt="image" src="https://github.com/user-attachments/assets/fd64402c-d9cc-47f5-93c9-23b3fe039401" />
+
 
 
 ## RESULT
