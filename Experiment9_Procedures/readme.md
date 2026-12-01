@@ -60,15 +60,15 @@ Key Differences:
 - Use `DBMS_OUTPUT.PUT_LINE` to display the result.
 - Call the procedure with a number as input.
 
-## Program:
-~~~
-SET SERVEROUTPUT ON;
+**Expected Output:**  
+Square of 6 is 36
 
-CREATE OR REPLACE PROCEDURE find_square (num IN NUMBER) IS
-    sq NUMBER;
+**Program :** 
+```
+CREATE OR REPLACE PROCEDURE find_square(n IN NUMBER)
+IS
 BEGIN
-    sq := num * num;
-    DBMS_OUTPUT.PUT_LINE('Square of ' || num || ' is ' || sq);
+    DBMS_OUTPUT.PUT_LINE('Square of ' || n || ' is ' || (n * n));
 END;
 /
 
@@ -76,12 +76,12 @@ BEGIN
     find_square(6);
 END;
 /
-~~~
+```
+**Output:**  
 
-**Expected Output:**  
-Square of 6 is 36
-## Output:
-<img width="706" height="169" alt="image" src="https://github.com/user-attachments/assets/fcbbda06-cc7c-4106-9670-b77ea0181ee9" />
+<img width="670" height="427" alt="image" src="https://github.com/user-attachments/assets/cb35cb4a-8617-419d-80fc-80b8abec90f7" />
+
+---
 
 ## 2. Write a PL/SQL Function to Return the Factorial of a Number
 
@@ -91,29 +91,31 @@ Square of 6 is 36
 - Use a loop to calculate the factorial.
 - Return the result using the `RETURN` statement.
 - Call the function using a `SELECT` statement or in an anonymous block.
-## Program:
-~~~
-SET SERVEROUTPUT ON;
-
-CREATE OR REPLACE FUNCTION get_factorial (num IN NUMBER) RETURN NUMBER IS
-    fact NUMBER := 1;
-BEGIN
-    FOR i IN 1..num LOOP
-        fact := fact * i;
-    END LOOP;
-    RETURN fact;
-END;
-/
-~~~
-## Output:
-<img width="633" height="165" alt="image" src="https://github.com/user-attachments/assets/b0d148c2-1d01-46c4-acf1-9e835b3920bf" />
-
-
-
-
 
 **Expected Output:**  
 Factorial of 5 is 120
+**Program :** 
+```
+CREATE OR REPLACE FUNCTION get_factorial(n IN NUMBER)
+RETURN NUMBER
+IS
+    fact NUMBER := 1;
+BEGIN
+    FOR i IN 1..n LOOP
+        fact := fact * i;
+    END LOOP;
+    
+    RETURN fact;
+END;
+/
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Factorial of 5 is ' || get_factorial(5));
+END;
+/
+```
+**Output:**  
+<img width="785" height="557" alt="image" src="https://github.com/user-attachments/assets/d7ebf4a5-56e8-4d24-a9aa-a426951c404b" />
 
 ---
 
@@ -124,33 +126,30 @@ Factorial of 5 is 120
 - Accept an input parameter.
 - Use the `MOD` function to check if the number is divisible by 2.
 - Display whether it is Even or Odd using `DBMS_OUTPUT.PUT_LINE`.
-## Program:
-~~~
-SET SERVEROUTPUT ON;
 
-CREATE OR REPLACE PROCEDURE check_even_odd (num IN NUMBER) IS
+**Expected Output:**  
+12 is Even
+
+**Program :** 
+```
+CREATE OR REPLACE PROCEDURE check_even_odd(n IN NUMBER)
+IS
 BEGIN
-    IF MOD(num, 2) = 0 THEN
-        DBMS_OUTPUT.PUT_LINE(num || ' is Even');
+    IF MOD(n, 2) = 0 THEN
+        DBMS_OUTPUT.PUT_LINE(n || ' is Even');
     ELSE
-        DBMS_OUTPUT.PUT_LINE(num || ' is Odd');
+        DBMS_OUTPUT.PUT_LINE(n || ' is Odd');
     END IF;
 END;
 /
 
--- Calling the procedure
 BEGIN
     check_even_odd(12);
 END;
 /
-~~~
-
-**Expected Output:**  
-12 is Even
-## Output:
-<img width="653" height="186" alt="image" src="https://github.com/user-attachments/assets/492cf7b9-faed-4a95-bb68-982328d81635" />
-
-
+```
+**Output:**  
+<img width="735" height="555" alt="image" src="https://github.com/user-attachments/assets/a151b2f4-0a2b-4d1a-a973-356b019df3dd" />
 
 ---
 
@@ -162,38 +161,36 @@ END;
 - Use a loop to reverse the digits of the number.
 - Return the reversed number.
 - Call the function and display the output.
-## Program:
-~~~
-SET SERVEROUTPUT ON;
-
-CREATE OR REPLACE FUNCTION reverse_number (num IN NUMBER) RETURN NUMBER IS
-    rev_num NUMBER := 0;
-    temp_num NUMBER := num;
-BEGIN
-    WHILE temp_num > 0 LOOP
-        rev_num := rev_num * 10 + MOD(temp_num, 10);
-        temp_num := FLOOR(temp_num / 10);
-    END LOOP;
-    RETURN rev_num;
-END;
-/
-
--- Calling the function and displaying output
-DECLARE
-    rev_result NUMBER;
-BEGIN
-    rev_result := reverse_number(1234);
-    DBMS_OUTPUT.PUT_LINE('Reversed number of 1234 is ' || rev_result);
-END;
-/
-~~~
-## Output:
-<img width="589" height="154" alt="image" src="https://github.com/user-attachments/assets/12d26777-a557-43a4-8bf8-d0472ca27c2a" />
-
-
 
 **Expected Output:**  
 Reversed number of 1234 is 4321
+
+**Program :** 
+```
+CREATE OR REPLACE FUNCTION reverse_number(n IN NUMBER)
+RETURN NUMBER
+IS
+    num NUMBER := n;
+    rev NUMBER := 0;
+    digit NUMBER;
+BEGIN
+    WHILE num > 0 LOOP
+        digit := MOD(num, 10);
+        rev := rev * 10 + digit;
+        num := TRUNC(num / 10);
+    END LOOP;
+
+    RETURN rev;
+END;
+/
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Reversed number of 1234 is ' || reverse_number(1234));
+END;
+/
+```
+**Output:**  
+<img width="770" height="577" alt="image" src="https://github.com/user-attachments/assets/2640dea3-944d-47c0-8169-088b968c6932" />
 
 ---
 
@@ -204,29 +201,6 @@ Reversed number of 1234 is 4321
 - Accept an input number.
 - Use a loop from 1 to 10 to multiply the input number.
 - Display the multiplication results using `DBMS_OUTPUT.PUT_LINE`.
-## Program:
-~~~
-SET SERVEROUTPUT ON;
-
-CREATE OR REPLACE PROCEDURE print_table (num IN NUMBER) IS
-BEGIN
-    DBMS_OUTPUT.PUT_LINE('Multiplication table of ' || num || ':');
-    FOR i IN 1..10 LOOP
-        DBMS_OUTPUT.PUT_LINE(num || ' x ' || i || ' = ' || (num * i));
-    END LOOP;
-END;
-/
-
--- Calling the procedure
-BEGIN
-    print_table(5);
-END;
-/
-~~~
-## Output:
-<img width="521" height="354" alt="image" src="https://github.com/user-attachments/assets/06f212e9-cc26-47a3-9ae7-10b02da56f9f" />
-
-
 
 **Expected Output:**  
 Multiplication table of 5:  
@@ -235,6 +209,27 @@ Multiplication table of 5:
 5 x 3 = 15  
 ...  
 5 x 10 = 50
+
+**Program :** 
+```
+CREATE OR REPLACE PROCEDURE print_table(n IN NUMBER)
+IS
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Multiplication table of ' || n || ':');
+
+    FOR i IN 1..10 LOOP
+        DBMS_OUTPUT.PUT_LINE(n || ' x ' || i || ' = ' || (n * i));
+    END LOOP;
+END;
+/
+
+BEGIN
+    print_table(5);
+END;
+/
+```
+**Output:**  
+<img width="785" height="748" alt="image" src="https://github.com/user-attachments/assets/f8a431cb-2125-4bd6-8dcd-235041ce93f8" />
 
 ## RESULT
 Thus, the PL/SQL programs using procedures and functions were written, compiled, and executed successfully.
