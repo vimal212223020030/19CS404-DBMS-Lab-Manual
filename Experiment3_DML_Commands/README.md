@@ -47,61 +47,7 @@ SELECT column1, column2 FROM table_name WHERE condition;
 ```
 **Question 1**
 --
-Write a SQL statement to increase the salary of employees under the department 40, 90 and 110 according to the company rules.
-
-Salary will be increased by 25% for the department 40, 15% for department 90 and 10% for the department 110 and the rest of the departments will remain same.
-
-Employees table
-
----------------
-employee_id
-first_name
-last_name
-email
-phone_number
-hire_date
-job_id
-salary
-commission_pct
-manager_id
-department_id
-For example:
-
-Test	Result
-SELECT EMPLOYEE_ID, FIRST_NAME, SALARY, PHONE_NUMBER, EMAIL, JOB_ID FROM EMPLOYEES LIMIT 10;
-EMPLOYEE_ID  FIRST_NAME  SALARY      PHONE_NUMBER  EMAIL       JOB_ID
------------  ----------  ----------  ------------  ----------  ----------
-100          Steven      27600       515.123.4567  SKING       AD_PRES
-101          Neena       19550       515.123.4568  NKOCHHAR    AD_VP
-102          Lex         19550       515.123.4569  LDEHAAN     AD_VP
-103          Alexander   9000        590.423.4567  AHUNOLD     IT_PROG
-104          Bruce       6000        590.423.4568  BERNST      IT_PROG
-105          David       4800        590.423.4569  DAUSTIN     IT_PROG
-106          Valli       4800        590.423.4560  VPATABAL    IT_PROG
-107          Diana       4200        590.423.5567  DLORENTZ    IT_PROG
-108          Nancy       12000       515.124.4569  NGREENBE    FI_MGR
-
-
-
-```sql
-update Employees
-set salary = case
-    when department_id = 40 then round(salary * 1.25,0)
-    when department_id = 90 then round(salary * 1.15,0)
-    when department_id = 110 then round(salary * 1.10,0)
-    ELSE salary
-end;
-    
-```
-
-**Output:**
-
-<img width="1202" height="538" alt="image" src="https://github.com/user-attachments/assets/2b966893-550a-4571-b814-d607a02c3aae" />
-
-
-**Question 2**
----
-Write a SQL statement to Increase quantity of all products by 10% to adjust for surplus stock counted
+Write a SQL statement to Update the product_name to 'Premium Bread' whose product ID is 5 in the products table.
 
 Products table
 
@@ -116,101 +62,112 @@ quantity
 supplier_id
 
 ```sql
-update Products 
-set quantity = quantity * 1.10;
+UPDATE products
+SET product_name = 'Premium Bread'
+WHERE product_id = 5;
+```
+
+**Output:**
+<img width="1221" height="466" alt="image" src="https://github.com/user-attachments/assets/8fd29cdc-450e-47e5-83cf-78c829ac71cc" />
+
+
+**Question 2**
+---
+Write a SQL statement to Update the grade of all customers in Chennai city as  5. 
+
+Customer table (customer_id,cust_name,city,grade,salesman_id)
+
+```sql
+UPDATE Customer
+SET grade = 5
+WHERE city = 'Chennai';
 ```
 
 **Output:**
 
-<img width="1228" height="696" alt="image" src="https://github.com/user-attachments/assets/f1e3ed96-16e8-406b-8cbb-8f69bfe13c44" />
-
+<img width="1217" height="540" alt="image" src="https://github.com/user-attachments/assets/a131285b-fa65-4662-b25f-b01adf1806d4" />
 
 **Question 3**
 ---
-Write a SQL statement to change the first_name column of employees table with 'John' for those employees whose department_id is 80 and gets a commission_pct below 0.35.
+Write a SQL statement to Update the reorder level to 20 where the quantity in stock is less than 10 and product category is 'Snacks' in the products table.
 
-Employees table
+Products table
 
 ---------------
-employee_id
-first_name
-last_name
-email
-phone_number
-hire_date
-job_id
-salary
-commission_pct
-manager_id
-department_id
+product_id
+product_name
+category
+cost_price
+sell_price
+reorder_lvl
+quantity
+supplier_id
 
 ```sql
-update Employees
-set first_name = 'John'
-where department_id = 80 and commission_pct < 0.35;
+UPDATE products
+SET reorder_lvl = 20
+WHERE quantity < 10 AND category = 'Snacks';
 ```
 
 **Output:**
 
-<img width="1190" height="608" alt="image" src="https://github.com/user-attachments/assets/ff783f0b-ba81-4937-88f6-43c8619e44fd" />
-
+<img width="1207" height="633" alt="image" src="https://github.com/user-attachments/assets/b023a67f-8562-421c-aa5a-58ab9b0990b8" />
 
 **Question 4**
 ---
-Write a SQL statement to Update the per_unit_price to 25 and total_price accordingly in purchases table where purchase_date is '2022-08-15' and product_id is 12.
+Write a SQL query to Delete customers with 'GRADE' 2 and 'CUST_NAME' starting with 'M', and whose 'PAYMENT_AMT' is less than 3000
 
+Sample table: Customer
 
++-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+  
+|CUST_CODE  | CUST_NAME   | CUST_CITY   | WORKING_AREA | CUST_COUNTRY | GRADE | OPENING_AMT | RECEIVE_AMT | PAYMENT_AMT |OUTSTANDING_AMT| PHONE_NO     | AGENT_CODE |
++-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+
+| C00013    | Holmes      | London      | London       | UK           |     2 |     6000.00 |     5000.00 |     7000.00 |       4000.00 | BBBBBBB      | A003       |
+| C00001    | Micheal     | New York    | New York     | USA          |     2 |     3000.00 |     5000.00 |     2000.00 |       6000.00 | CCCCCCC      | A008       |
+| C00020    | Albert      | New York    | New York     | USA          |     3 |     5000.00 |     7000.00 |     6000.00 |       6000.0
 
 ```sql
-update purchases
-set per_unit_price =25,total_price = 25 * quantity
-where purchase_date = '2022-08-15' and product_id =12;
+DELETE FROM customer
+WHERE GRADE = 2
+AND CUST_NAME LIKE 'M%'
+AND PAYMENT_AMT < 3000;
 ```
 
 **Output:**
-<img width="1192" height="600" alt="image" src="https://github.com/user-attachments/assets/63df72c8-0d6b-4abd-bbcf-dd349f6165bb" />
 
+<img width="1230" height="463" alt="image" src="https://github.com/user-attachments/assets/9f972f38-ffdc-4d52-a10b-0cf333649f2e" />
 
 **Question 5**
 ---
-Decrease the reorder level by 30 percent where the product name contains 'cream' and quantity in stock is higher than reorder level in the products table.
+Write a SQL query to Delete All Doctors whose ID ranges from 2 to 4.
 
-PRODUCTS TABLE
+Sample table: Doctors
 
-name               type
------------------  ---------------
-product_id         INT
-product_name       VARCHAR(100)
-category           VARCHAR(50)
-cost_price         DECIMAL(10,2)
-sell_price         DECIMAL(10,2)
-reorder_lvl        INT
-quantity           INT
-supplier_id        INT
- 
-
+attributes : doctor_id, first_name, last_name, specialization
 For example:
 
 Test	Result
-select changes();
-changes()
-----------
-3
+SELECT * FROM doctors;
+doctor_id   first_name  last_name   specialization
+----------  ----------  ----------  --------------
+1           John        Smith       Cardiology
+2           Emily       Johnson     Orthopedics
+3           Michael     Brown       Pediatrics
+doctor_id   first_name  last_name   specialization
+----------  ----------  ----------  --------------
+1           John        Smith       Cardiology
 
 ```sql
-update PRODUCTS
-set reorder_lvl=reorder_lvl*0.70
-where  product_name LIKE '%cream%' and quantity>reorder_lvl;
+DELETE FROM doctors WHERE doctor_id BETWEEN 2 AND 4;
 ```
 
 **Output:**
 
-<img width="1192" height="547" alt="image" src="https://github.com/user-attachments/assets/8b5fba28-4b26-4f24-8064-7c6b04ce3584" />
-
+<img width="1222" height="906" alt="image" src="https://github.com/user-attachments/assets/1cfe65cc-e387-4272-af66-29318f442372" />
 
 **Question 6**
 ---
-Write a SQL query to Delete customers from 'customer' table where 'OPENING_AMT' is between 4000 and 6000.
+Write a SQL query to Delete customers from 'customer' table where 'WORKING_AREA' is 'New York'.
 
 Sample table: Customer
 
@@ -219,99 +176,120 @@ Sample table: Customer
 +-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+
 | C00013    | Holmes      | London      | London       | UK           |     2 |     6000.00 |     5000.00 |     7000.00 |       4000.00 | BBBBBBB      | A003       |
 | C00001    | Micheal     | New York    | New York     | USA          |     2 |     3000.00 |     5000.00 |     2000.00 |       6000.00 | CCCCCCC      | A008       |
-| C00020    | Albert      | New York    | New York     | USA          |     3 |     5000.00 |     7000.00 |     6000.00 |       6000.00 | BBBBSBB      | A008       |
+| C00020    | Albert      | New York    | New York     | USA          |     3 |     5000.00 |     7000.00 |     6000.00 |       6000.00 
 
 ```sql
-delete from Customer
-where OPENING_AMT>=4000 and OPENING_AMT<=6000;
-
+DELETE FROM customer
+WHERE WORKING_AREA ='New York';
 ```
 
 **Output:**
 
-<img width="1197" height="593" alt="image" src="https://github.com/user-attachments/assets/c24c4ebc-78ae-4411-b34f-9a67997d1d46" />
 
+<img width="1221" height="860" alt="image" src="https://github.com/user-attachments/assets/5f87085d-9200-431b-9887-f3bca716a6d8" />
 
 **Question 7**
 ---
-Write a SQL query to delete a doctor from Doctors table whose Specialization is 'Pediatrics' and First name is 'Michael'.
+Write a SQL query to categorize value1 in the Calculations table as 'High' if it is greater than 50, otherwise 'Low'.
 
-Sample table: Doctors
-
-attributes : doctor_id, first_name, last_name, specialization
-
+cid         name        type        notnull     dflt_value  pk
+----------  ----------  ----------  ----------  ----------  ----------
+0           id          INTEGER     0                       1
+1           value1      REAL        0                       0
+2           value2      REAL        0                       0
+3           base        INTEGER     0                       0
+4           exponent    INTEGER     0                       0
+5           number      REAL        0                       0
+6           decimal     REAL        0                       0
+ 
 ```sql
-delete from Doctors
-where specialization= 'Pediatrics' and first_name = 'Michael';
+SELECT 
+id,
+value1,
+CASE
+WHEN value1 > 50 THEN 'High'
+ELSE 'Low'
+END AS value_category
+FROM calculations;
 ```
 
 **Output:**
 
-<img width="1181" height="452" alt="image" src="https://github.com/user-attachments/assets/2370f740-1db3-452b-a13d-d171e2950020" />
-
+<img width="945" height="358" alt="image" src="https://github.com/user-attachments/assets/c81413b9-0f32-43d1-bc63-e7bb80448099" />
 
 **Question 8**
 ---
-Write a SQL query to Delete customers whose 'GRADE' is greater than 2 and have a 'PAYMENT_AMT' less than the average 'PAYMENT_AMT' for all customers, or whose 'OUTSTANDING_AMT' is greater than 8000:
+Write a SQL query to retrieve the details of all customers whose ID belongs to any of the values 3007, 3008 or 3009. Return customer_id, cust_name, city, grade, and salesman_id.
 
-Sample table: Customer
+Sample table: customer
 
-+-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+  
-|CUST_CODE  | CUST_NAME   | CUST_CITY   | WORKING_AREA | CUST_COUNTRY | GRADE | OPENING_AMT | RECEIVE_AMT | PAYMENT_AMT |OUTSTANDING_AMT| PHONE_NO     | AGENT_CODE |
-+-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+
-| C00013    | Holmes      | London      | London       | UK           |     2 |     6000.00 |     5000.00 |     7000.00 |       4000.00 | BBBBBBB      | A003       |
-| C00001    | Micheal     | New York    | New York     | USA          |     2 |     3000.00 |     5000.00 |     2000.00 |       6000.00 | CCCCCCC      | A008       |
-| C00020    | Albert      | New York    | New York     | USA          |     3 |     5000.00 |     7000.00 |     6000.00 |       6000.00 | BBBBSBB      | A008       
-
+ customer_id |   cust_name    |    city    | grade | salesman_id 
+-------------+----------------+------------+-------+-------------
+        3002 | Nick Rimando   | New York   |   100 |        5001
+        3007 | Brad Davis     | New York   |   200 |        5001
+        3005 | Graham Zusi    | California |   200 |        5002
+        
 ```sql
-delete from Customer
-where (GRADE >2 and PAYMENT_AMT< (select avg(OUTSTANDING_AMT) from Customer)) or OUTSTANDING_AMT>8000;
+SELECT customer_id,cust_name,city,grade,salesman_id
+FROM customer
+WHERE customer_id IN (3007,3008,3009);
 ```
 
 **Output:**
 
-<img width="1200" height="727" alt="image" src="https://github.com/user-attachments/assets/03d6621f-1f4e-4451-a520-0d03e93d470c" />
-
+<img width="1218" height="483" alt="image" src="https://github.com/user-attachments/assets/1849928e-286a-4a5e-b5ed-b98c1436ef3c" />
 
 **Question 9**
 ---
-Write a SQL query to Delete a Specific Surgery which was made on 28th Feb 2024.
+Write a SQL query to find the details of those salespeople who live in cities other than Paris and Rome. Return salesman_id, name, city, commission.
 
-Sample table: Surgeries
+Sample table: salesman
 
-attributes: surgery_id, patient_id, surgeon_id, surgery_date
+ salesman_id |    name    |   city   | commission 
+-------------+------------+----------+------------
+        5001 | James Hoog | New York |       0.15
+        5002 | Nail Knite | Paris    |       0.13
+        5005 | Pit Alex   | London   |       0.11
 
 ```sql
-delete from Surgeries
-where surgery_date = '2024-02-28';
-
+SELECT salesman_id,name,city,commission
+FROM salesman
+WHERE city NOT IN ('Paris','Rome');
 ```
 
 **Output:**
 
-<img width="1183" height="456" alt="image" src="https://github.com/user-attachments/assets/b47bd733-07e3-4f21-bb7b-a1de3670d6d7" />
-
+<img width="1232" height="453" alt="image" src="https://github.com/user-attachments/assets/20654f32-0e72-4523-9547-933078e049c5" />
 
 **Question 10**
 ---
-Write a SQL query to Delete all Doctors whose Specialization is either 'Pediatrics' or 'Cardiology' and Last Name is Brown.
+Write a SQL query to find employees who were hired after January 1, 2020.
 
-Sample table: Doctors
+emp table
 
-attributes : doctor_id, first_name, last_name, specialization
+cid         name        type        
+----------  ----------  ---------- 
+0           empno       INT         
+1           ename       VARCHAR(100)
+2           job         VARCHAR(50)
+3           mgr         INT        
+4           hiredate    DATE        
+5           sal         DECIMAL(10,2)  
+6           comm        DECIMAL(10,2)  
+7           deptno      INT         
 
 ```sql
-delete from Doctors
-where (specialization ='Pediatrics' or specialization = 'Cardiology')  and last_name ='Brown';
+SELECT *
+FROM emp
+WHERE hiredate > '2020-01-01';
 ```
 
 **Output:**
 
-<img width="1197" height="845" alt="image" src="https://github.com/user-attachments/assets/0f87cd48-c9cc-44b4-932a-13f5dabd45da" />
+<img width="1227" height="430" alt="image" src="https://github.com/user-attachments/assets/46b02a1f-655f-4265-ab39-024d43c4d9ac" />
 
-## MODULE SEB
-<img width="1018" height="75" alt="image" src="https://github.com/user-attachments/assets/8f84c39c-98b9-47ad-92ca-d8c1b478fa7c" />
-
+## Screenshot of Module 2 SEB Completion Grades
+<img width="973" height="116" alt="image" src="https://github.com/user-attachments/assets/d136d84b-1a1f-4160-8ba0-b9bf2110819d" />
 
 
 ## RESULT
